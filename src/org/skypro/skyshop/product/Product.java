@@ -1,6 +1,10 @@
 package org.skypro.skyshop.product;
 
+import org.skypro.skyshop.description.Article;
 import org.skypro.skyshop.service.Searchable;
+
+import java.util.Comparator;
+import java.util.Objects;
 
 public abstract class Product implements Searchable {
     private final String title;
@@ -36,4 +40,17 @@ public abstract class Product implements Searchable {
     public String toString() {
         return title;
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Product product = (Product) o;
+        return isSpecial == Objects.equals(title, product.title);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(title);
+    }
+
 }
