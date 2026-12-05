@@ -43,9 +43,12 @@ public abstract class Product implements Searchable {
 
     @Override
     public boolean equals(Object o) {
+        if (this == o){
+            return true;
+        }
         if (o == null || getClass() != o.getClass()) return false;
         Product product = (Product) o;
-        return isSpecial == Objects.equals(title, product.title);
+        return Objects.equals(title, product.title);
     }
 
     @Override

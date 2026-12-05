@@ -1,6 +1,5 @@
 package org.skypro.skyshop.service;
 
-import org.skypro.skyshop.description.Article;
 import org.skypro.skyshop.exceptions.BestResultNotFound;
 
 import java.util.*;
@@ -12,12 +11,12 @@ public class SearchEngine {
         this.searchables = new HashSet<>();
     }
 
-    public Set<Article> search(String text){
-        Set<Article> result = new TreeSet<>(new ArticleComparator());
+    public Set<Searchable> search(String text){
+        Set<Searchable> result = new TreeSet<>(new Comparator());
 
         for (Searchable obj : searchables) {
             if (obj != null && obj.getSearchTerm().contains(text)) {
-                result.add((Article) obj);
+                result.add(obj);
             }
         }
         return result;
