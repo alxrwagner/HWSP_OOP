@@ -5,18 +5,18 @@ import org.skypro.skyshop.exceptions.BestResultNotFound;
 import java.util.*;
 
 public class SearchEngine {
-    private List<Searchable> searchables;
+    private Set<Searchable> searchables;
 
     public SearchEngine() {
-        this.searchables = new ArrayList<>();
+        this.searchables = new HashSet<>();
     }
 
-    public Map<String, Searchable> search(String text){
-        Map<String, Searchable> result = new TreeMap<>();
+    public Set<Searchable> search(String text){
+        Set<Searchable> result = new TreeSet<>(new Comparator());
 
         for (Searchable obj : searchables) {
             if (obj != null && obj.getSearchTerm().contains(text)) {
-                result.put(obj.getTitle(), obj);
+                result.add(obj);
             }
         }
         return result;

@@ -87,9 +87,7 @@ public class Main {
         search.add(breadArticle);
         search.add(phoneArticle);
 
-
-       // System.out.println(search.search("на"));
-        search.search("на").values().forEach((System.out::println));
+        search.search("на").forEach((System.out::println));
     }
 
 }
