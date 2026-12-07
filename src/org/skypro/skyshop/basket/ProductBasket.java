@@ -63,15 +63,19 @@ public class ProductBasket {
 
     //Печать содержимого корзины с несколькими товарами
     public void printBasket() {
-        long specialProductCounter = 0;
         if (products.isEmpty()) {
             System.out.println("Корзина пуста");
         } else {
-            specialProductCounter = products.values().stream()
-                    .flatMap(Collection::stream)
-                    .filter(Product::getIsSpecial).count();
+            products.values().forEach(System.out::println);
+            System.out.println("Итого: " + totalCost() +
+                    " \nСпециальных товаров: " + getSpecialCount());
         }
-        System.out.println("Итого: " + totalCost() +
-                " \nСпециальных товаров: " + specialProductCounter);
+
+    }
+
+    private long getSpecialCount(){
+         return products.values().stream()
+                .flatMap(Collection::stream)
+                .filter(Product::getIsSpecial).count();
     }
 }
