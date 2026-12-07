@@ -20,32 +20,26 @@ public class ProductBasket {
     //Подсчет стоимости всех продуктов в корзине
     public int totalCost() {
         int totalCost = 0;
-        boolean isEmpty = true;
-        for (var productList : products.values()) {
-            for (Product product : productList) {
-                if (product != null) {
-                    totalCost += product.getPrice();
-                    isEmpty = false;
-                }
-            }
-        }
-
-        if (isEmpty) {
+        if (products.isEmpty()) {
             System.out.println("в корзине пусто");
+        } else {
+            totalCost = products.values().stream().flatMap(Collection::stream)
+                    .filter(Objects::nonNull)
+                    .mapToInt(Product::getPrice).sum();
         }
         return totalCost;
     }
 
     //Проверка наличия продукта в корзине по его названию
     public boolean checkProductByTitle(String title) {
+        boolean isProductInCart = false;
         if (products.isEmpty()) {
             System.out.println("Корзина пуста");
-            return false;
+        } else {
+            isProductInCart = products.values().stream().flatMap(Collection::stream)
+                    .anyMatch(products1 -> products1.getTitle().equals(title));
         }
-        if (products.containsKey(title) && !products.get(title).isEmpty()) {
-            return true;
-        }
-        return false;
+        return isProductInCart;
     }
 
     //Очистка корзины
@@ -55,11 +49,12 @@ public class ProductBasket {
 
     //Удаление продукта по названию
     public List<Product> deleteProductByTitle(String title) {
-        List<Product> deletedProducts = new ArrayList<>();
-        if (products.containsKey(title) && !products.get(title).isEmpty()) {
-            deletedProducts = products.get(title);
-            products.remove(title);
-        }
+        List<Product> deletedProducts = products.entrySet().stream()
+                .filter(entry -> entry.getKey().equals(title))
+                .map(Map.Entry::getValue)
+                .findFirst()
+                .orElse(new ArrayList<>());
+
         if (deletedProducts.isEmpty()) {
             System.out.println("Список пуст");
         }
@@ -68,20 +63,13 @@ public class ProductBasket {
 
     //Печать содержимого корзины с несколькими товарами
     public void printBasket() {
-        int specialProductCounter = 0;
+        long specialProductCounter = 0;
         if (products.isEmpty()) {
             System.out.println("Корзина пуста");
         } else {
-            for (var productList : products.values()) {
-                for (Product product : productList) {
-                    if (product != null) {
-                        System.out.println(product);
-                        if (product.getIsSpecial()) {
-                            specialProductCounter++;
-                        }
-                    }
-                }
-            }
+            specialProductCounter = products.values().stream()
+                    .flatMap(Collection::stream)
+                    .filter(Product::getIsSpecial).count();
         }
         System.out.println("Итого: " + totalCost() +
                 " \nСпециальных товаров: " + specialProductCounter);
