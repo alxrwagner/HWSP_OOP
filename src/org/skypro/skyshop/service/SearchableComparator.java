@@ -1,6 +1,7 @@
 package org.skypro.skyshop.service;
+import java.util.Comparator;
 
-public class Comparator implements java.util.Comparator<Searchable> {
+public class SearchableComparator implements Comparator<Searchable> {
     @Override
     public int compare(Searchable o1, Searchable o2) {
 
